@@ -1,0 +1,128 @@
+{
+  "CP_TransactionReverter": {
+    "implementation": "0x1c917b267B7c2B33C858D5e91D08Fd16379f93EF"
+  },
+  "CP_DeterministicDeployer": {
+    "implementation": "0x3095c2D8AC78893184bCB4e10b913588CE7c6aa4"
+  },
+  "CP_ProtocolAdmin": {
+    "implementation": "0x2b356Df80052D7Cfd4e541032b48767612BE3Bb9",
+    "beacon": "0xD5F9977b9bE731bf3039b78d4FD18599a985a83B",
+    "proxy": "0x4737a254715B6c0Bd8CFa5439c3a64E5D7A86AB7"
+  },
+  "CP_TransactionRelay": {
+    "implementation": "0x022247D7478FAf49eeffe1224551669A72FeD2B8",
+    "beacon": "0x83d60f12195ffF8dbf4499090b4f8A8c589e2D1c",
+    "proxy": "0x1F936e838ee640f6A23E61a2a4EA06AD0fDA1Ef7"
+  },
+  "CP_FeeRegistry": {
+    "implementation": "0xb498a985522F2CcBe28943e003bc35c1D1bc4038",
+    "beacon": "0xcEFf059d0224c4237E01449403fd6a3498E2C6B9",
+    "proxy": "0x1B835d0630a9B20B5c993E330083c8d6fab4e4C3"
+  },
+  "CP_ModuleFactory": {
+    "implementation": "0x83cAb5199128FCe8955D545De5dd80EE07f089A9",
+    "beacon": "0x63b6EcFa95443F9afb1B556eEB438E04eF959D30",
+    "proxy": "0x74Acd68bE0CACdb36B33525B5e9b7e0Da7607243"
+  },
+  "CP_CoordinatorFactory": {
+    "implementation": "0x60ea7367E423B91aD403f72fCd76866a5B31927C",
+    "beacon": "0xFeabBd861C8301a85F0a371032c2FeE38690D5D2",
+    "proxy": "0xa10CC7465EF526B799f79ce2015825A9e587Fc4D"
+  },
+  "B_QuadraticFormula": {
+    "implementation": "0xf1dBE0Cf58Bb39F855446f3012D10E876ffF842e"
+  },
+  "WF_Launchpad": {
+    "implementation": "0x6DB8566D2aE4BA9A22fAD695BA4BD7f8D5461846",
+    "beacon": "0x872F31f2dC434E3923fcca052a9023D472AB7AD2"
+  },
+  "WF_LaunchpadRequiresStaking": {
+    "implementation": "0x11a8306726a8C121e776bea05c6dcAF0d8c0322d",
+    "beacon": "0x29e1Ff8b4036bA8279E26E8aaa123543d1969482"
+  },
+  "AG_Roles": {
+    "implementation": "0xA260FdA56D3E318d2142d8c9509B5ea9c972D730",
+    "beacon": "0xBc34691367e681877095D97E93c116e8ed9769FA"
+  },
+  "AG_TokenGatedRoles": {
+    "implementation": "0x83C6669dc3fAd2C63d31F01d63ecEc6e60F40569",
+    "beacon": "0x032aE1E849A6437fD8f07d4bbc37d7825f4127fE"
+  },
+  "AG_Voting": {
+    "implementation": "0x93f07d37744BFBf1Ae9324Ce49788ace7B4e43a0",
+    "beacon": "0x543A87970b1c39f6123f855aE02531da9309B083"
+  },
+  "VM_QuadraticVirtualSupplyRedemption": {
+    "implementation": "0xB52b7d1638b59A14e81c519E46B802a626c9AFE3",
+    "beacon": "0x99c1a5CbCC1B292951f9D42aD2A4196476576eC6"
+  },
+  "VM_QuadraticRedemptionRestricted": {
+    "implementation": "0x3E222956b4eA19e9c4Af19e829D8Db64c382f70B",
+    "beacon": "0x1B9dc1777BC80BC1EbaC73Aa7A5Db3D0d8Fe5F4a"
+  },
+  "VM_DepositVault": {
+    "implementation": "0x7a89B14A02Ab473cffD6426a0Ce634262Aa579b5",
+    "beacon": "0x92481DB75fECc15D552F13CAc439375201BBa91E"
+  },
+  "PR_ExpectingPayment": {
+    "implementation": "0xe3837E48c8F48947399Dd2dBc0b8fAa5A5E64F1f",
+    "beacon": "0xb6264B4C45A1d60d7fe44bdB40015bC189804d9D"
+  },
+  "VM_QuadraticLaunchpad": {
+    "implementation": "0x4c6D0678e0f50b2BC7462546376BAbD477d0bA4C",
+    "beacon": "0xbf58B15A71181847fB12820dF6C8a9B4cc9cB811"
+  },
+  "PR_PoolCreatorUniswap": {
+    "implementation": "0x95056F4B0Ac97de127F9109A2320e030F1855B7E",
+    "beacon": "0xb2bFE4025334Da2D1b2744AA3416a892b30eD142"
+  },
+  "PR_BountyClient": {
+    "implementation": "0xA6EDa67e5a106F0323952B4e6336D6Fd255AEFe2",
+    "beacon": "0x76586b8d6030F27E7359CFe9E2Ee6297FAb6F907"
+  },
+  "PR_KPIRewarderClient": {
+    "implementation": "0x508E1E2D71212f50B446E03BBb653d7070D9A87b",
+    "beacon": "0x32737Adb91f8FC5d4A1211cc97Ec27871f440C1c"
+  },
+  "PR_PaymentRouterClient": {
+    "implementation": "0x6bD72e8a6f76e4531dDC2dFA67C5F07A6D7ebd03",
+    "beacon": "0x310F2F8b743FA17a3271e245270C025ba7580AC5"
+  },
+  "PR_RecurringPaymentsClient": {
+    "implementation": "0x8005b13fe9506eD4DeEd887144A6c688fDE927Cf",
+    "beacon": "0xF2cFCdad6DdD0250677acdF8359E86982379180C"
+  },
+  "PR_StakingClient": {
+    "implementation": "0xDC8BF90A737C999aB54915AF838641a5b067C351",
+    "beacon": "0xAb1f403e1563b8b6E0f58368422F9a11132B7e4F"
+  },
+  "VM_MultiAssetVault": {
+    "implementation": "0x2099B95337872f00899d296d4d6Fc75cc8dD8561",
+    "beacon": "0x1Ee45ce1FF5Fc9DA00AF77958b6aA367eF47bD1a"
+  },
+  "VM_MultiAssetVaultRewarder": {
+    "implementation": "0x7eEcDfF807ED6e9F79F8A83159d5f3880B076A7E",
+    "beacon": "0xc6fFB093e86447A1599403748E8c5aB160d45628"
+  },
+  "PR_ProportionalRewardStakingExternal": {
+    "implementation": "0x6179e4dD8a258C835C229345CcDcF79528E26692",
+    "beacon": "0xfa2A0500882D8791386d6518009E96b5E57c06E6"
+  },
+  "PR_LaunchpadCoordinatorBuilder": {
+    "implementation": "0xb5f0b28491D73b4A3B59f40669949C069B0DD6F0",
+    "beacon": "0xa1Fb6F3C65380FFCb908eaAb6974615d706910b9"
+  },
+  "PR_SimplePaymentProcessor": {
+    "implementation": "0x9492097a5d18935875409142CBD47f4a338914d0",
+    "beacon": "0x2ca7fa77bF7F25803029900B1a582D7186E9f2a1"
+  },
+  "PR_StreamingPaymentProcessor": {
+    "implementation": "0x9a8847Bc6534C88F487A7C6F77D09Ff0598abA44",
+    "beacon": "0x81b66A98992365950A9a030b44C018A704821243"
+  },
+  "CP_WorkflowCoordinator": {
+    "implementation": "0x4Eb531B1785Ee2Aff964CDB8478E00B8a82BD7D0",
+    "beacon": "0xd49Ba68a4d7DBc604E48f22bD495aCfdf6dfac64"
+  }
+}

@@ -1,0 +1,26 @@
+# Compiler files
+cache/
+out/
+
+# Test files
+coverage/
+lcov.info
+.gas-snapshot
+*.lcov
+
+# Ignores development broadcast logs
+!/broadcast
+/broadcast/*
+/broadcast/*/8545/
+
+# Dotenv file
+.env
+
+.DS_Store
+test/.DS_Store
+.wake
+
+/deployedAddresses/local.json
+simulation/actual/changes/*.csv
+simulation/actual/progression_actual.csv
+simulation/actual/slug_summary.csv

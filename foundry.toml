@@ -1,0 +1,43 @@
+# Required Foundry version: 1.4.4
+# This project requires Foundry 1.4.4. Version 1.5.1 has known compatibility issues.
+# To install the correct version, run: foundryup -i 1.4.4
+# See .foundry_version file for version specification.
+
+[profile.default]
+src = 'src'
+out = 'out'
+libs = ['lib']
+fs_permissions = [{ access = "read-write", path = "./" }]
+
+# Compilation
+evm_version = "cancun"
+solc = "0.8.26"
+optimizer = true
+optimizer_runs = 230
+via_ir = false
+ffi = true
+
+[fuzz]
+runs = 256
+
+[fmt]
+line_length = 80
+int_types = "short"
+number_underscore = "thousands"
+ignore = [
+    'src/generated/*',
+    'src/modules/fundingManager/bondingCurveFundingManager/formula/*',
+]
+
+[profile.ci]
+fuzz = { runs = 1_024 }
+verbosity = 4
+
+[rpc_endpoints]
+mainnet = "${RPC_URL}"
+sepolia = "${SEPOLIA_RPC_URL}"
+
+# See more config options https://github.com/foundry-rs/foundry/tree/master/config
+
+[lint]
+exclude_lints = ["mixed-case-variable", "mixed-case-function"]

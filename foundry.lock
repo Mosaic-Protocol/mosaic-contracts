@@ -1,0 +1,50 @@
+{
+  "lib/etherex-core": {
+    "rev": "9eeaab44a36bfe57a4feb7088ea7b74989397c79"
+  },
+  "lib/forge-std": {
+    "rev": "fc560fa34fa12a335a50c35d92e55a6628ca467c"
+  },
+  "lib/forge-std-extended": {
+    "rev": "1de6eecf821de7fe2c908cc48d3ab3dced20717f"
+  },
+  "lib/openzeppelin-contracts": {
+    "rev": "f7bb9881a8d5119b7a1aaf8dc8a589b48bca64dd"
+  },
+  "lib/openzeppelin-contracts-upgradeable": {
+    "rev": "183376dd06b4fe1e082487fde27bb23f45df4e36"
+  },
+  "lib/permit2": {
+    "rev": "cc56ad0f3439c502c246fc5cfcc3db92bb8b7219"
+  },
+  "lib/solmate": {
+    "rev": "89365b880c4f3c786bdd453d4b8e8fe410344a69"
+  },
+  "lib/uma-protocol": {
+    "rev": "3eaa01b7977da787a2e357fc2316858745f9de71"
+  },
+  "lib/universal-router": {
+    "rev": "e1848a7a33b0b80f92460dacdf9491434351fefe"
+  },
+  "lib/v2-core": {
+    "rev": "ee547b17853e71ed4e0101ccfd52e70d5acded58"
+  },
+  "lib/v3-core": {
+    "rev": "e3589b192d0be27e100cd0daaf6c97204fdb1899"
+  },
+  "lib/v3-periphery": {
+    "rev": "80f26c86c57b8a5e4b913f42844d4c8bd274d058"
+  },
+  "lib/v4-core": {
+    "tag": {
+      "name": "v4.0.0",
+      "rev": "e50237c43811bd9b526eff40f26772152a42daba"
+    }
+  },
+  "lib/v4-periphery": {
+    "branch": {
+      "name": "main",
+      "rev": "3779387e5d296f39df543d23524b050f89a62917"
+    }
+  }
+}
