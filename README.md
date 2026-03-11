@@ -1,87 +1,63 @@
-# Mosaic Smart Contracts
-*Mosaic is the pioneering web3 protocol for token economies, enabling conditional token issuance, dynamic utility management, and token distribution. Build, customize, and innovate with Mosaic's modular logic and extensive web3 interoperability.*
+# Mosaic
 
-## Installation
+**Modular DeFi infrastructure for AI agents and web3 builders.**
 
-The Mosaic smart contracts are developed using the [foundry toolchain](https://getfoundry.sh)
+Mosaic is a web3 protocol that enables conditional token issuance, dynamic utility management, and token distribution through composable, audited smart contract modules. Build token economies, launchpads, treasury systems, and DeFi primitives in a fraction of the time—without compromising on security.
 
-**⚠️ Important: This project requires Foundry version 1.4.4. Version 1.5.1 has known compatibility issues.**
+---
 
-1. Clone the repository
-2. `cd` into the repository
-3. Install the correct Foundry version:
-   ```bash
-   foundryup -i 1.4.4
-   ```
-4. Verify the installation:
-   ```bash
-   forge --version  # Should show: forge Version: 1.4.4-v1.4.4
-   ```
-5. Run `make install` to install contract dependencies
+## The problem
 
-## Local Development
+Building in web3 is slow and expensive. Teams spend months designing, building, and auditing smart contracts, only to deploy when the narrative has already moved on. Great ideas get stuck on the sidelines because traditional development cycles are incompatible with an industry where timing is everything.
 
-### Setting up Environment Variables
-Create your .env variable, making a copy from example.env:
-```bash
-cp example.env .env
-```
-Follow the instructions there and replace the values if needed.
+## The solution
 
-### Running a Local Network
-To deploy and test locally, you'll need a local blockchain network:
+Mosaic provides **pre-built, audited infrastructure modules** that let you deploy production-ready DeFi protocols in days instead of months. Plug-and-play components for access control, vault management, payments, and rewards—all professionally audited and battle-tested. Whether you're a founder, a dev team, or an AI agent, you get institutional-grade security and maximum reusability with minimal custom code.
 
-```bash
-# Start a local Anvil network (in a separate terminal)
-make chain
+---
 
-# Or you can fork a network (replace FORK_URL value on .env)
-make chain-fork
-```
+## Why Mosaic
 
-### Deploying to Local Network
-Once your local network is running:
+| **Speed** | **Security** | **Accessibility** | **Composability** |
+|-----------|--------------|-------------------|-------------------|
+| Deploy in days, not months. Pre-built modules eliminate starting from scratch. | Every module is professionally audited and battle-tested in production. | Minimal technical requirements. Non-technical founders and AI agents can deploy. | Mix and match modules. Flexible combinations for custom use cases. |
 
-```bash
-# Deploy using Make command
-make deploy
-```
+---
 
-## Usage
+## What you can build
 
-Common tasks are executed through a `Makefile`. The most common commands are:
-* `make build` to compile the project.
-* `make test` to run the test suite.
-  * Note: _Some of our tests  require a working Sepolia RPC URL, as we test certain contracts via fork testing. We implemented fallbacks for these particular test cases in the code directly, so they will work even without any RPC set in the environment. In the unlikely case that the tests do not work without RPC, please set a working one via `export SEPOLIA_RPC_URL=https://rpc-url-here`._
-* `make pre-commit` to ensure all of the development requirements are met, such as
-  * the Foundry Formatter has been run.
-  * the scripts are all working.
-  * the tests all run without any issues.
+- **Token launchpads** — Dynamic pricing, automated fund distribution, bonding curves  
+- **DeFi protocols** — Lending, staking, liquidity mechanisms without custom dev  
+- **DAO treasury & grants** — Milestone-based funding, streaming payments, vesting, bounty management  
+- **KPI & staking rewards** — Programmable incentives and reward distribution  
 
-Additionally, the `Makefile` supports a help command, i.e. `make help`.
+Modules cover **access & governance**, **vault management**, and **payments & rewards**—so you focus on your unique logic instead of rebuilding standard infrastructure.
 
-```
-$ make help
-> build                    Build project
-> clean                    Remove build artifacts
-> test                     Run whole testsuite
-> update                   Update dependencies
-> [...]
-```
+---
 
-## Documentation
-The protocol is based on our [technical specification](https://docs.google.com/document/d/1j6WXBZzyYCOfO36ZYvKkgqrO2UAcy0kW5eJeZousn7E), which outlines its architecture and is the foundation of the implementation. Our documentation can be found [here](https://docs.mosaic.build).
+## Who it's for
 
-## Dependencies
-- [OpenZeppelin Contracts](https://github.com/OpenZeppelin/openzeppelin-contracts)
-- [OpenZeppelin Upgradeable-Contracts](https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable)
-- [UMAProtocol](https://github.com/UMAprotocol/protocol) (_for the [KPIRewarder Staking Module](./src/modules/logicModule/LM_PC_KPIRewarder_v1.sol)_)
+- **Product owners** who understand markets but need fast, secure deployment  
+- **Developer teams** who want to ship faster without cutting corners on security  
+- **AI agents** that need to deploy financial infrastructure autonomously  
+- **L1/L2 ecosystems** that want to attract more builders and protocol activity  
 
-## Contributing
-You are considering to contribute to our protocol? Awesome - please refer to our [Contribution Guidelines](./CONTRIBUTING.md) to find our about the processes we established to ensure highest quality within our codebase.
+---
 
-## Security
-Our [Security Policy](./SECURITY.md) provides details about our Security Guidelines, audits, and more. If you have discovered a potential security vulnerability within the Mosaic Protocol, please report it to us by emailing [security@mosaic.build](mailto:security@mosaic.build).
+## Under the hood
 
------
+This repository contains the **Mosaic smart contract suite**: Solidity modules built with [Foundry](https://getfoundry.sh), following a modular architecture for maximum composability. Contracts use OpenZeppelin patterns and are designed for upgradeability and interoperability. The protocol is specified in a technical specification. **Technical documentation** (architecture, modules, workflows, and how to extend the protocol) is in **[docs/PROTOCOL.md](./docs/PROTOCOL.md)**.
+
+**For setup, local development, testing, and contribution:** see **[DEVELOPMENT.md](./DEVELOPMENT.md)**.
+
+---
+
+## Links
+
+- **Protocol documentation:** [docs/PROTOCOL.md](./docs/PROTOCOL.md) (in this repo)  
+- **Website:** [mosaic.build](https://www.mosaic.build)  
+- **Contact:** [team@mosaic.build](mailto:team@mosaic.build)  
+
+---
+
 _Disclaimer: This is experimental software and is provided on an "as is" and "as available" basis. We do not give any warranties and will not be liable for any loss incurred through any use of this codebase._
