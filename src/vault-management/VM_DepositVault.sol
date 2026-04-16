@@ -106,6 +106,7 @@ contract VM_DepositVault is VM_IVaultManager, VM_IDepositVault, CP_Module {
             bytes4(keccak256(bytes("deposit(uint)")))
         );
 
+        uint netDeposit = amount;
         // skip protocol fee collection if fee is 0
         if (collateralFeePercentage > 0) {
             uint protocolFeeAmount = amount * collateralFeePercentage / BPS;
@@ -113,8 +114,11 @@ contract VM_DepositVault is VM_IVaultManager, VM_IDepositVault, CP_Module {
             _processProtocolFeeViaTransfer(
                 collateralTreasury, _token, protocolFeeAmount
             );
+            netDeposit = amount - protocolFeeAmount;
         }
-        emit Deposit(from, amount);
+        // Emit net deposit amount (amount less protocol fee) so downstream
+        // event readers have correct accounting of what actually remains in vault.
+        emit Deposit(from, netDeposit);
     }
 
     //--------------------------------------------------------------------------

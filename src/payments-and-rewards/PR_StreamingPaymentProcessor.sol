@@ -59,6 +59,13 @@ contract PR_StreamingPaymentProcessor is
     CP_Module,
     PR_IStreamingPaymentProcessor
 {
+    /// @dev    Revert when activePaymentReceivers cap is reached for a client.
+    error Module__PP_Streaming__TooManyPaymentReceivers(
+        address client,
+        uint currentCount,
+        uint maxCount
+    );
+
     /// @inheritdoc ERC165Upgradeable
     function supportsInterface(bytes4 interfaceId)
         public
@@ -104,6 +111,12 @@ contract PR_StreamingPaymentProcessor is
     /// @dev    List of streamIds of all payment orders of a particular paymentReceiver for a particular paymentClient.
     ///         client => paymentReceiver => arrayOfStreamIdsWithPendingPayment(uint[]).
     mapping(address => mapping(address => uint[])) private activeStreams;
+
+    /// @dev    Maximum number of unique payment receivers per client to prevent
+    ///         unbounded gas costs in _cancelRunningOrders() and _claimAll().
+    ///         A malicious caller could otherwise add enough receivers to exceed
+    ///         block gas limits and DoS the cancel/claim flow.
+    uint256 private constant MAX_RECEIVERS_PER_CLIENT = 256;
 
     /// @dev    The flags that this PaymentProcessor uses.
     ///         Contains the value 1110.
@@ -724,6 +737,15 @@ contract PR_StreamingPaymentProcessor is
             _findAddressInActiveStreams(_client, _order.recipient)
                 == type(uint).max
         ) {
+            // Prevent unbounded growth of activePaymentReceivers array to avoid
+            // DoS on _cancelRunningOrders() and _claimAll()
+            if (activePaymentReceivers[_client].length >= MAX_RECEIVERS_PER_CLIENT) {
+                revert Module__PP_Streaming__TooManyPaymentReceivers(
+                    _client,
+                    activePaymentReceivers[_client].length,
+                    MAX_RECEIVERS_PER_CLIENT
+                );
+            }
             activePaymentReceivers[_client].push(_order.recipient);
         }
 

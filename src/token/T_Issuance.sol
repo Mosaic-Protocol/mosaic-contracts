@@ -40,11 +40,21 @@ import {Ownable} from "@oz/access/Ownable.sol";
  * @author Mosaic
  */
 contract T_Issuance is T_IIssuance, ERC20Capped, Ownable {
+    /// @dev    Revert when attempting to change minter status after it has been locked.
+    error T_IIssuance__MinterLocked();
+
     // State Variables
     /// @dev    The mapping of allowed minters.
     mapping(address => bool) public allowedMinters;
     /// @dev    The number of decimals of the token.
     uint8 internal immutable _decimals;
+    /// @dev    If true, minter status cannot be changed. Once set during init,
+    ///         this prevents the owner from later revoking minter access and
+    ///         bricking the bonding curve. Should be set to true after init.
+    bool public minterLocked;
+
+    /// @dev    Emitted when minter lock status changes.
+    event MinterLockChanged(bool locked);
 
     // --------------------------------------------------------------------------
     // Modifiers
@@ -83,7 +93,19 @@ contract T_Issuance is T_IIssuance, ERC20Capped, Ownable {
 
     /// @inheritdoc T_IIssuance
     function setMinter(address _minter, bool _allowed) external onlyOwner {
+        if (minterLocked) {
+            revert T_IIssuance__MinterLocked();
+        }
         _setMinter(_minter, _allowed);
+    }
+
+    /// @notice Permanently locks minter management. Once called, minter status
+    ///         cannot be changed — preventing the owner from revoking minter
+    ///         access and bricking the bonding curve.
+    /// @dev    Should be called after init once the funding manager is set.
+    function lockMinter() external onlyOwner {
+        minterLocked = true;
+        emit MinterLockChanged(true);
     }
 
     /// @inheritdoc T_IIssuance

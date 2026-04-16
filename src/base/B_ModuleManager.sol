@@ -324,10 +324,13 @@ abstract contract B_ModuleManager is
     /// @dev	Expects address `module` to be enabled module.
     /// @param  module The module address to remove.
     function _commitRemoveModule(address module) private {
-        // Note that we cannot delete the module's roles configuration.
-        // This means that in case a module is disabled and then re-enabled,
-        // its roles configuration is the same as before.
-        // Note that this could potentially lead to security issues!
+        // NOTE: We cannot delete the module's roles configuration.
+        // If a module is removed and a new (different) module is deployed at
+        // the same address and re-added, it inherits ALL prior role grants.
+        // This is a known limitation. Protocol governance must ensure that:
+        //   (1) No module is re-added at the same address after removal, OR
+        //   (2) Roles are manually audited after any module re-addition.
+        // Failure to observe this could lead to privilege escalation.
 
         // Unordered removal
         address[] memory modulesSearchArray = _modules;

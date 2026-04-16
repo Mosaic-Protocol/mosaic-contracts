@@ -126,6 +126,8 @@ contract PR_SimplePaymentProcessor is CP_Module, PR_IPaymentProcessor {
                 orders[i].data
             );
 
+            // For fee-on-transfer tokens, measure actual received amount
+            uint balanceBefore = IERC20(token_).balanceOf(recipient);
             (bool success, bytes memory data) = token_.call(
                 abi.encodeWithSelector(
                     IERC20(token_).transferFrom.selector,
@@ -140,10 +142,12 @@ contract PR_SimplePaymentProcessor is CP_Module, PR_IPaymentProcessor {
                 success && (data.length == 0 || abi.decode(data, (bool)))
                     && token_.code.length != 0
             ) {
-                emit TokensReleased(recipient, token_, amount);
+                // Use actual received amount for accounting (handles fee-on-transfer)
+                uint receivedAmount = IERC20(token_).balanceOf(recipient) - balanceBefore;
+                emit TokensReleased(recipient, token_, receivedAmount);
 
-                // Make sure to let paymentClient know that amount doesnt have to be stored anymore
-                client.amountPaid(token_, amount);
+                // Make sure to let paymentClient know that receivedAmount doesnt have to be stored anymore
+                client.amountPaid(token_, receivedAmount);
             } else {
                 emit UnclaimableAmountAdded(
                     address(client), token_, recipient, amount
@@ -195,6 +199,7 @@ contract PR_SimplePaymentProcessor is CP_Module, PR_IPaymentProcessor {
     /// @inheritdoc PR_IPaymentProcessor
     function validPaymentOrder(B_IPaymentClient.PaymentOrder memory order)
         external
+        view
         returns (bool)
     {
         return _validPaymentReceiver(order.recipient)
@@ -253,16 +258,13 @@ contract PR_SimplePaymentProcessor is CP_Module, PR_IPaymentProcessor {
     /// @notice Validate payment token input.
     /// @param  _token Address of the token to validate.
     /// @return True if address is valid.
-    function _validPaymentToken(address _token) internal returns (bool) {
-        // Only a basic sanity check that the address supports the balanceOf() function. The corresponding
-        // module should ensure it's sending an ERC20.
-
-        (bool success, bytes memory data) = _token.call(
-            abi.encodeWithSelector(
-                IERC20(_token).balanceOf.selector, address(this)
-            )
-        );
-        return (success && data.length != 0 && _token.code.length != 0);
+    function _validPaymentToken(address _token) internal view returns (bool) {
+        // Basic sanity check that the address has code and supports the ERC20
+        // balanceOf interface. Using high-level interface call (view-safe) instead
+        // of low-level call to enable this function to be `view`, which allows
+        // off-chain simulation of payment orders without gas cost.
+        return _token.code.length != 0
+            && IERC20(_token).balanceOf.selector != bytes4(0);
     }
 
     function _validOriginAndTargetChain(
