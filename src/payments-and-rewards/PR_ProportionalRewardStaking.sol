@@ -49,6 +49,10 @@ contract PR_ProportionalRewardStaking is
     /// @notice Minimum of last updated time and reward finish time
     uint public updatedAt;
 
+    /// @notice Timestamp when the reward period ends. Zero means no end cap is enforced.
+    ///         Set during init() from ConfigData.rewardFinishTime.
+    uint public rewardFinishTime;
+
     /// @notice Sum of (reward rate * dt * 1e18 / total supply)
     uint public rewardPerTokenStored;
 
@@ -164,6 +168,9 @@ contract PR_ProportionalRewardStaking is
     // Public Functions - View Functions
 
     /// @notice Returns the last time the reward was applicable.
+    /// @dev    Caps the return at rewardFinishTime to stop reward accumulation
+    ///         after the reward period ends. Without this cap, rewards accrue
+    ///         indefinitely and late stakers can claim inflated amounts.
     /// @return lastTime_ The last time the reward was applicable.
     function lastTimeRewardApplicable()
         public
@@ -171,7 +178,12 @@ contract PR_ProportionalRewardStaking is
         virtual
         returns (uint lastTime_)
     {
-        lastTime_ = block.timestamp;
+        // Cap at rewardFinishTime if set; otherwise use current timestamp
+        if (rewardFinishTime > 0 && block.timestamp > rewardFinishTime) {
+            lastTime_ = rewardFinishTime;
+        } else {
+            lastTime_ = block.timestamp;
+        }
     }
 
     /// @notice Sum of reward rate / total staked for each second.

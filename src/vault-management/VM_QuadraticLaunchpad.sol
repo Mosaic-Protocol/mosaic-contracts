@@ -270,9 +270,11 @@ contract VM_QuadraticLaunchpad is
     }
 
     /// @notice Sets the vault address.
-    /// @dev    Sets the vault address.
+    /// @dev    Sets the vault address. Restricted to orchestrator admin to prevent
+    ///         front-running attacks where a mempool observer sets the vault to an
+    ///         attacker-controlled address before the legitimate call lands.
     /// @param  vault_ The address of the vault.
-    function setVault(address vault_) external {
+    function setVault(address vault_) external onlyOrchestratorAdmin {
         if (vault != address(0)) {
             revert FM_BC_Bancor_Launchpad__VaultAlreadySet();
         }
@@ -318,7 +320,14 @@ contract VM_QuadraticLaunchpad is
     ///         It creates a pool on Pool with the provided collateral and issuance token amounts.
     ///         It also closes the buying and selling functionalities.
     ///         It transfers the remaining balance to the _vault provided at init.
+    ///
+    ///         CEI pattern applied: state flags are set before any external calls
+    ///         to prevent reentrancy into buyFor() during pool creation.
     function _thresholdReached() internal {
+        // CEI: close buying/selling BEFORE any external call (poolCreator.createPool)
+        buyIsOpen = false;
+        sellIsOpen = false;
+
         (uint collateralAmount, uint issuanceAmount) =
             _calcAmountsForPoolCreation();
 
@@ -339,13 +348,9 @@ contract VM_QuadraticLaunchpad is
         }
 
         uint160 sqrtPriceX96 =
-            _calculateSqrtPriceX96(this.getStaticPriceForBuying());
+            _calculateSqrtPriceX96(this.getStaticPriceForBuying() / (1e6 * 1e6));
 
         _createPool(collateralAmount, issuanceAmount, sqrtPriceX96);
-
-        // Close all pool functionalities
-        buyIsOpen = false;
-        sellIsOpen = false;
 
         // Transfer project fees to fee vault
         uint projectFees = projectCollateralFeeCollected;
@@ -368,7 +373,11 @@ contract VM_QuadraticLaunchpad is
         view
         returns (uint collateralAmount, uint issuanceAmount)
     {
-        uint currentPrice = this.getStaticPriceForBuying();
+        // getStaticPriceForBuying() returns a value in PPM² format
+        // (PPM * PPM * collateral / (issuance * reserveRatio)).
+        // Normalize to a standard 1e18 unit for correct ratio calculation
+        // to avoid integer division precision loss.
+        uint currentPrice = this.getStaticPriceForBuying() / (1e6 * 1e6);
         uint availableIssuanceTokenAmount = _maxIssuanceSupply
             + issuanceToken.balanceOf(address(this))
             - issuanceToken.totalSupply();
@@ -436,6 +445,10 @@ contract VM_QuadraticLaunchpad is
 
     /// @notice Calculates sqrtPriceX96 for pool initialization.
     /// @dev    Calculates the square root price in Q64.96 format for Pool initialization.
+    /// @dev    WARNING: `price` must be normalized to a standard 1e18 unit — NOT PPM² format.
+    ///         The raw output of `getStaticPriceForBuying()` is in PPM² and must be divided
+    ///         by (1e6 * 1e6) before being passed here. Passing an un-normalized PPM² price
+    ///         will produce a wildly incorrect pool price.
     /// @param  price The price of the token.
     /// @return sqrtPriceX96 The square root price in Q64.96 format.
     function _calculateSqrtPriceX96(uint price)
