@@ -24,6 +24,7 @@ import {
     VM_QuadraticVirtualSupplyRedemption
 } from "@vm/VM_QuadraticVirtualSupplyRedemption.sol";
 import {VM_DepositVault} from "@vm/VM_DepositVault.sol";
+import {VM_OneBookVault} from "@vm/VM_OneBookVault.sol";
 import {B_QuadraticFormula} from "@base/B_QuadraticFormula.sol";
 import {PR_SimplePaymentProcessor} from "@pr/PR_SimplePaymentProcessor.sol";
 import {
@@ -202,6 +203,34 @@ contract E2EModuleRegistry is
         vm.prank(teamMultisig);
         gov.registerMetadataInModuleFactory(
             metadata_VM_DepositVault, CP_IBeacon(depositVaultBeacon)
+        );
+    }
+
+    //--------------------------------------------------------------------------
+    // OneBook Vault
+
+    VM_OneBookVault oneBookVaultImpl;
+
+    CP_Beacon oneBookVaultBeacon;
+
+    function setUpOneBookVault() internal {
+        // Deploy module implementations.
+        oneBookVaultImpl = new VM_OneBookVault();
+
+        // Deploy module beacons.
+        oneBookVaultBeacon = new CP_Beacon(
+            moduleFactory.reverter(),
+            DEFAULT_BEACON_OWNER,
+            metadata_VM_OneBookVault.majorVersion,
+            address(oneBookVaultImpl),
+            metadata_VM_OneBookVault.minorVersion,
+            metadata_VM_OneBookVault.patchVersion
+        );
+
+        // Register modules at moduleFactory.
+        vm.prank(teamMultisig);
+        gov.registerMetadataInModuleFactory(
+            metadata_VM_OneBookVault, CP_IBeacon(oneBookVaultBeacon)
         );
     }
 
