@@ -123,6 +123,11 @@ contract MetadataCollection {
         1, 0, 0, "https://github.com/33audits/mosaic", "VM_DepositVault"
     );
 
+    // OneBookVault
+    CP_IModule.Metadata public metadata_VM_OneBookVault = CP_IModule.Metadata(
+        1, 0, 0, "https://github.com/33audits/mosaic", "VM_OneBookVault"
+    );
+
     // MultiAssetVault
     CP_IModule.Metadata public metadata_VM_MultiAssetVault = CP_IModule.Metadata(
         2, 0, 0, "https://github.com/33audits/mosaic", "VM_MultiAssetVault"
